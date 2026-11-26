@@ -15,15 +15,15 @@ const app = express();
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
+// ======================================
+// GEMINI CONFIGURATION
+// ======================================
+
 const apiKey = process.env.GEMINI_API_KEY;
 
 const ai = apiKey
   ? new GoogleGenAI({ apiKey })
   : null;
-
-// ======================================
-// CONFIGURATION
-// ======================================
 
 const TEXT_MODEL =
   process.env.TEXT_MODEL || "gemini-2.5-flash";
@@ -72,20 +72,40 @@ function getErrorStatus(error) {
     }
   }
 
-  const match = String(error?.message || "")
-    .match(/"code"\s*:\s*(400|401|403|404|408|413|429|500|502|503|504)/);
+  const message = String(error?.message || "");
 
-  return match ? Number(match[1]) : 500;
+  const match = message.match(
+    /"code"\s*:\s*(400|401|403|404|408|413|429|500|502|503|504)/
+  );
+
+  if (match) {
+    return Number(match[1]);
+  }
+
+  if (
+    message.includes("UNAVAILABLE") ||
+    message.includes("high demand")
+  ) {
+    return 503;
+  }
+
+  if (
+    message.includes("RESOURCE_EXHAUSTED")
+  ) {
+    return 429;
+  }
+
+  return 500;
 }
 
 function getErrorMessage(error, type = "prompt") {
   const status = getErrorStatus(error);
 
   if (status === 429) {
-    return "Gemini API quota or rate limit reached. Please check your API billing and quota.";
+    return "Gemini API quota or rate limit reached. Please check your API quota and try again later.";
   }
 
-  if (status === 503 || status === 502 || status === 504) {
+  if ([500, 502, 503, 504].includes(status)) {
     return "Gemini is temporarily busy. Please try again shortly.";
   }
 
@@ -107,13 +127,22 @@ function getErrorMessage(error, type = "prompt") {
 }
 
 // ======================================
-// FAST TEXT GENERATION WITH ONE RETRY
+// SMART TEXT GENERATION WITH RETRY
 // ======================================
 
 async function generateWithRetry(request) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const maxAttempts = 4;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      return await ai.models.generateContent(request);
+      console.log(
+        `Gemini text request: attempt ${attempt}/${maxAttempts}`
+      );
+
+      const response =
+        await ai.models.generateContent(request);
+
+      return response;
 
     } catch (error) {
       const status = getErrorStatus(error);
@@ -122,16 +151,25 @@ async function generateWithRetry(request) {
         500, 502, 503, 504
       ].includes(status);
 
-      if (!retryable || attempt === 1) {
+      if (!retryable || attempt === maxAttempts) {
+        console.error(
+          `Gemini request failed after ${attempt} attempt(s). Status: ${status}`
+        );
+
         throw error;
       }
 
+      const delay = Math.min(
+        2000 * Math.pow(2, attempt - 1),
+        10000
+      );
+
       console.log(
-        `Gemini temporarily unavailable. Retrying once...`
+        `Gemini temporarily unavailable. Retrying in ${delay / 1000} seconds...`
       );
 
       await new Promise(resolve =>
-        setTimeout(resolve, 1500)
+        setTimeout(resolve, delay)
       );
     }
   }
@@ -207,7 +245,10 @@ app.post("/api/prompt", requireAI, async (req, res) => {
   const startedAt = Date.now();
 
   try {
-    const description = clean(req.body.description, 5000);
+    const description = clean(
+      req.body.description,
+      5000
+    );
 
     const style =
       clean(req.body.style, 80) || "Cinematic";
@@ -261,13 +302,17 @@ ${description}`
       throw new Error("Gemini returned an empty prompt.");
     }
 
+    const elapsed =
+      ((Date.now() - startedAt) / 1000).toFixed(1);
+
     console.log(
-      `Prompt generated in ${
-        ((Date.now() - startedAt) / 1000).toFixed(1)
-      } seconds`
+      `Prompt generated successfully in ${elapsed} seconds`
     );
 
-    return res.json({ prompt });
+    return res.json({
+      prompt,
+      generationTime: Number(elapsed)
+    });
 
   } catch (error) {
     console.error("Gemini prompt error:", error);
@@ -286,7 +331,10 @@ app.post("/api/image", requireAI, async (req, res) => {
   const startedAt = Date.now();
 
   try {
-    const prompt = clean(req.body.prompt, 12000);
+    const prompt = clean(
+      req.body.prompt,
+      12000
+    );
 
     const size =
       clean(req.body.size, 30) || "1024x1024";
@@ -325,7 +373,9 @@ app.post("/api/image", requireAI, async (req, res) => {
     const elapsed =
       ((Date.now() - startedAt) / 1000).toFixed(1);
 
-    console.log(`Image generated in ${elapsed} seconds`);
+    console.log(
+      `Image generated successfully in ${elapsed} seconds`
+    );
 
     return res.json({
       image: `data:${mimeType};base64,${generatedImage.data}`
@@ -374,5 +424,6 @@ app.listen(port, "0.0.0.0", () => {
   console.log(`Gemini configured: ${Boolean(ai)}`);
   console.log(`Text model: ${TEXT_MODEL}`);
   console.log(`Image model: ${IMAGE_MODEL}`);
+  console.log("Smart retry: Enabled");
   console.log("================================");
 });
