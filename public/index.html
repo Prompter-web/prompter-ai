@@ -6,39 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090711">
 
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="chsE6NdnF6rN4f7DraRvMZ3ZUXmgR2TtiOtxKoSht_I" />
-
   <!-- SEO -->
-  <meta name="description" content="Prompter AI transforms simple ideas into professional AI image prompts and stunning AI-generated images. Create photorealistic, cinematic and creative images using Hindi, English or Hinglish.">
-
-  <meta name="keywords" content="Prompter AI, AI image generator, AI prompt generator, image prompt maker, text to image, Hindi AI image generator, Hinglish AI prompts">
-
+  <title>Prompter AI - Free AI Image Prompt Generator</title>
+  <meta name="description" content="Create professional AI image prompts from simple ideas in Hindi, English or Hinglish. Use Prompter AI to turn your imagination into stunning visuals.">
+  <meta name="keywords" content="Prompter AI, AI image prompt generator, image prompt maker, Hindi AI prompt generator, free AI prompts, text to image prompts">
   <meta name="author" content="Prompter AI">
-
   <meta name="robots" content="index, follow">
-
   <link rel="canonical" href="https://prompter-ai.onrender.com/">
 
-  <!-- Open Graph -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Prompter AI — Imagine it. Prompt it.">
-  <meta property="og:description" content="Turn your imagination into stunning AI-generated images. Create professional prompts in Hindi, English or Hinglish.">
+  <meta property="og:title" content="Prompter AI - Imagine it. Prompt it.">
+  <meta property="og:description" content="Turn your imagination into powerful AI image prompts. Describe your idea in Hindi, English or Hinglish.">
   <meta property="og:url" content="https://prompter-ai.onrender.com/">
   <meta property="og:site_name" content="Prompter AI">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Prompter AI — AI Image Generator">
-  <meta name="twitter:description" content="Transform your imagination into stunning AI-generated images with Prompter AI.">
+  <meta name="twitter:title" content="Prompter AI - AI Image Prompt Generator">
+  <meta name="twitter:description" content="Turn simple ideas into professional AI image prompts with Prompter AI.">
 
-  <title>Prompter AI — Free AI Image & Prompt Generator</title>
-
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="/styles.css">
 </head>
 
@@ -47,12 +44,12 @@
   <div class="ambient ambient-two"></div>
 
   <header class="topbar">
-    <a class="brand" href="#">
+    <a class="brand" href="/" aria-label="Prompter AI Home">
       <span class="brand-mark">P</span>
       <span>prompter<span class="brand-dot">.</span></span>
     </a>
 
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="#studio">Prompt studio</a>
       <a href="#how">How it works</a>
     </nav>
@@ -114,7 +111,6 @@
           </div>
 
           <label class="field-label" for="description">YOUR IDEA</label>
-
           <textarea id="description" maxlength="5000" placeholder="Ek futuristic city jahan purple neon lights ho, rain ho aur ek person rooftop par khada ho..."></textarea>
 
           <div class="textarea-bottom">
@@ -200,7 +196,7 @@
               <small>Your generated image will appear here</small>
             </div>
 
-            <img id="generatedImage" alt="AI-generated image created with Prompter AI" hidden>
+            <img id="generatedImage" alt="AI generated image created with Prompter AI" hidden>
 
             <div class="image-loading" id="imageLoading" hidden>
               <div class="loader"></div>
@@ -227,7 +223,6 @@
               <button class="secondary-button" id="copyPrompt" disabled>
                 ▢ Copy prompt
               </button>
-
               <button class="generate-image-button" id="generateImage" disabled>
                 ✦ Generate image <span>↗</span>
               </button>
@@ -271,11 +266,10 @@
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="#">
+    <a class="brand footer-brand" href="/" aria-label="Prompter AI Home">
       <span class="brand-mark">P</span>
       <span>prompter<span class="brand-dot">.</span></span>
     </a>
-
     <span>Made for the imagination. <span class="footer-spark">✦</span></span>
     <span>© 2026 PROMPTER</span>
   </footer>
@@ -293,10 +287,7 @@
       </div>
 
       <div id="historyList" class="history-list"></div>
-
-      <button class="clear-history" id="clearHistory">
-        Clear history
-      </button>
+      <button class="clear-history" id="clearHistory">Clear history</button>
     </div>
   </div>
 
