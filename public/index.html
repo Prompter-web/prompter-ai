@@ -7,35 +7,34 @@
   <meta name="theme-color" content="#090711">
 
   <!-- SEO -->
-  <title>Prompter AI - Free AI Image Prompt Generator</title>
-  <meta name="description" content="Create professional AI image prompts from simple ideas in Hindi, English or Hinglish. Use Prompter AI to turn your imagination into stunning visuals.">
-  <meta name="keywords" content="Prompter AI, AI image prompt generator, image prompt maker, Hindi AI prompt generator, free AI prompts, text to image prompts">
-  <meta name="author" content="Prompter AI">
+  <meta name="description" content="Turn your imagination into powerful AI image prompts. Describe it in Hindi, English or Hinglish.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://prompter-ai.onrender.com/">
+
+  <!-- Website Title -->
+  <title>Prompter AI — Imagine it. Prompt it.</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
 
-  <!-- Open Graph / WhatsApp / Facebook -->
+  <!-- Open Graph SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Prompter AI - Imagine it. Prompt it.">
-  <meta property="og:description" content="Turn your imagination into powerful AI image prompts. Describe your idea in Hindi, English or Hinglish.">
+  <meta property="og:title" content="Prompter AI — Imagine it. Prompt it.">
+  <meta property="og:description" content="Turn your imagination into powerful AI image prompts. Create stunning AI images with Prompter AI.">
   <meta property="og:url" content="https://prompter-ai.onrender.com/">
   <meta property="og:site_name" content="Prompter AI">
 
-  <!-- Twitter -->
+  <!-- Twitter SEO -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Prompter AI - AI Image Prompt Generator">
-  <meta name="twitter:description" content="Turn simple ideas into professional AI image prompts with Prompter AI.">
+  <meta name="twitter:title" content="Prompter AI — Imagine it. Prompt it.">
+  <meta name="twitter:description" content="Turn your imagination into powerful AI image prompts.">
 
-  <!-- Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Stylesheet -->
+  <!-- Main CSS -->
   <link rel="stylesheet" href="/styles.css">
 </head>
 
@@ -44,12 +43,12 @@
   <div class="ambient ambient-two"></div>
 
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Prompter AI Home">
+    <a class="brand" href="#">
       <span class="brand-mark">P</span>
       <span>prompter<span class="brand-dot">.</span></span>
     </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links">
       <a href="#studio">Prompt studio</a>
       <a href="#how">How it works</a>
     </nav>
@@ -71,10 +70,7 @@
         <span class="eyebrow-line"></span>
       </div>
 
-      <h1>
-        Dream it.<br>
-        <span class="gradient-text">Describe it.</span> Create it.
-      </h1>
+      <h1>Dream it.<br><span class="gradient-text">Describe it.</span> Create it.</h1>
 
       <p class="hero-copy">
         Turn simple thoughts into extraordinary AI image prompts.<br class="desktop-only">
@@ -111,6 +107,7 @@
           </div>
 
           <label class="field-label" for="description">YOUR IDEA</label>
+
           <textarea id="description" maxlength="5000" placeholder="Ek futuristic city jahan purple neon lights ho, rain ho aur ek person rooftop par khada ho..."></textarea>
 
           <div class="textarea-bottom">
@@ -165,8 +162,7 @@
           </div>
 
           <button class="primary-button" id="generatePrompt">
-            <span>✦</span>
-            Generate professional prompt
+            <span>✦</span> Generate professional prompt
             <span class="button-arrow">↗</span>
           </button>
 
@@ -196,7 +192,7 @@
               <small>Your generated image will appear here</small>
             </div>
 
-            <img id="generatedImage" alt="AI generated image created with Prompter AI" hidden>
+            <img id="generatedImage" alt="Your AI generated image" hidden>
 
             <div class="image-loading" id="imageLoading" hidden>
               <div class="loader"></div>
@@ -266,7 +262,7 @@
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="/" aria-label="Prompter AI Home">
+    <a class="brand footer-brand" href="#">
       <span class="brand-mark">P</span>
       <span>prompter<span class="brand-dot">.</span></span>
     </a>
@@ -291,6 +287,7 @@
     </div>
   </div>
 
+  <!-- Application JavaScript -->
   <script src="/app.js"></script>
 </body>
 </html>
