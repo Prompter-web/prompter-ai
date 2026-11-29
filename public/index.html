@@ -6,60 +6,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090711">
   <meta name="description" content="Turn your imagination into powerful AI image prompts. Describe it in Hindi, English or Hinglish.">
-
   <title>Prompter — Imagine it. Prompt it.</title>
 
-  <link rel="icon" type="image/png" href="/public/logo.png">
+  <!-- Prompter AI Favicon -->
+  <link rel="icon" type="image/png" href="/fevicon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="/public/styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
   <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>prompter<span class="brand-dot">.</span></span>
-    </a>
-
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>prompter<span class="brand-dot">.</span></span></a>
     <nav class="nav-links">
       <a href="#studio">Prompt studio</a>
       <a href="#how">How it works</a>
     </nav>
-
     <div class="top-right">
       <span class="status-dot"></span>
       <span id="statusText">AI studio</span>
-      <button class="history-button" id="historyButton">
-        History <span id="historyCount">0</span>
-      </button>
+      <button class="history-button" id="historyButton">History <span id="historyCount">0</span></button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="eyebrow">
-        <span class="sparkle">✦</span>
-        YOUR IMAGINATION, UPGRADED
-        <span class="eyebrow-line"></span>
-      </div>
-
-      <h1>
-        Dream it.<br>
-        <span class="gradient-text">Describe it.</span> Create it.
-      </h1>
-
-      <p class="hero-copy">
-        Turn simple thoughts into extraordinary AI image prompts.<br class="desktop-only">
-        Hindi, English or Hinglish — just say what you imagine.
-      </p>
-
+      <div class="eyebrow"><span class="sparkle">✦</span> YOUR IMAGINATION, UPGRADED <span class="eyebrow-line"></span></div>
+      <h1>Dream it.<br><span class="gradient-text">Describe it.</span> Create it.</h1>
+      <p class="hero-copy">Turn simple thoughts into extraordinary AI image prompts.<br class="desktop-only"> Hindi, English or Hinglish — just say what you imagine.</p>
       <div class="hero-pills">
         <span>✦ AI prompt writer</span>
         <span>◈ Image generation</span>
@@ -90,12 +68,7 @@
           </div>
 
           <label class="field-label" for="description">YOUR IDEA</label>
-
-          <textarea
-            id="description"
-            maxlength="5000"
-            placeholder="Ek futuristic city jahan purple neon lights ho, rain ho aur ek person rooftop par khada ho..."
-          ></textarea>
+          <textarea id="description" maxlength="5000" placeholder="Ek futuristic city jahan purple neon lights ho, rain ho aur ek person rooftop par khada ho..."></textarea>
 
           <div class="textarea-bottom">
             <span>Don't worry about perfect words.</span>
@@ -104,19 +77,10 @@
 
           <div class="examples">
             <span class="field-label">TRY AN IDEA</span>
-
             <div class="example-list">
-              <button class="example-chip" data-example="A lone astronaut exploring a glowing ancient temple on an alien planet">
-                ✧ Cosmic explorer
-              </button>
-
-              <button class="example-chip" data-example="Ek anime boy sunset ke time rooftop par khada hai, cinematic orange sky">
-                ☼ Anime sunset
-              </button>
-
-              <button class="example-chip" data-example="A luxury sports car on a rainy neon-lit street at midnight">
-                ◈ Neon street
-              </button>
+              <button class="example-chip" data-example="A lone astronaut exploring a glowing ancient temple on an alien planet">✧ Cosmic explorer</button>
+              <button class="example-chip" data-example="Ek anime boy sunset ke time rooftop par khada hai, cinematic orange sky">☼ Anime sunset</button>
+              <button class="example-chip" data-example="A luxury sports car on a rainy neon-lit street at midnight">◈ Neon street</button>
             </div>
           </div>
 
@@ -158,14 +122,9 @@
           </div>
 
           <button class="primary-button" id="generatePrompt">
-            <span>✦</span>
-            Generate professional prompt
-            <span class="button-arrow">↗</span>
+            <span>✦</span> Generate professional prompt <span class="button-arrow">↗</span>
           </button>
-
-          <p class="tiny-note">
-            Your description is sent securely to the AI service to create your prompt.
-          </p>
+          <p class="tiny-note">Your description is sent securely to the AI service to create your prompt.</p>
         </section>
 
         <section class="panel result-panel">
@@ -188,18 +147,13 @@
               <span>YOUR NEXT MASTERPIECE</span>
               <small>Your generated image will appear here</small>
             </div>
-
             <img id="generatedImage" alt="Your AI generated image" hidden>
-
             <div class="image-loading" id="imageLoading" hidden>
               <div class="loader"></div>
               <strong>Creating your image</strong>
               <span>Turning pixels into possibilities...</span>
             </div>
-
-            <button class="download-image" id="downloadImage" hidden>
-              ↓ Download
-            </button>
+            <button class="download-image" id="downloadImage" hidden>↓ Download</button>
           </div>
 
           <div class="prompt-output">
@@ -207,19 +161,10 @@
               <span class="field-label">ENHANCED PROMPT</span>
               <span class="word-count" id="wordCount">0 words</span>
             </div>
-
-            <div id="promptText" class="prompt-text empty">
-              Your enhanced prompt will appear here after you describe your idea.
-            </div>
-
+            <div id="promptText" class="prompt-text empty">Your enhanced prompt will appear here after you describe your idea.</div>
             <div class="output-actions">
-              <button class="secondary-button" id="copyPrompt" disabled>
-                ▢ Copy prompt
-              </button>
-
-              <button class="generate-image-button" id="generateImage" disabled>
-                ✦ Generate image <span>↗</span>
-              </button>
+              <button class="secondary-button" id="copyPrompt" disabled>▢ Copy prompt</button>
+              <button class="generate-image-button" id="generateImage" disabled>✦ Generate image <span>↗</span></button>
             </div>
           </div>
         </section>
@@ -260,11 +205,7 @@
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>prompter<span class="brand-dot">.</span></span>
-    </a>
-
+    <a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>prompter<span class="brand-dot">.</span></span></a>
     <span>Made for the imagination. <span class="footer-spark">✦</span></span>
     <span>© 2026 PROMPTER</span>
   </footer>
@@ -278,10 +219,8 @@
           <span class="section-kicker">YOUR WORKSPACE</span>
           <h2>Prompt history</h2>
         </div>
-
         <button id="closeHistory" class="close-button" aria-label="Close history">×</button>
       </div>
-
       <div id="historyList" class="history-list"></div>
       <button class="clear-history" id="clearHistory">Clear history</button>
     </div>
