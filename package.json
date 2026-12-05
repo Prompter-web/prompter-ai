@@ -1,16 +1,53 @@
-
 {
   "name": "prompter-ai",
+  "productName": "Prompter AI",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
+  "description": "Prompter AI - AI Image Prompt Generator",
+  "author": "Prompter AI",
+  "main": "main.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "electron .",
+    "dev": "electron .",
+    "electron": "electron .",
+    "build": "electron-builder"
   },
   "dependencies": {
-    "@google/genai": "^1.0.0",
-    "dotenv": "^16.4.7",
-    "express": "^5.1.0"
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@google/genai": "^3.3.0",
+    "@huggingface/inference": "^4.13.32",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true,
+    "protobufjs@7.6.6": true
+  },
+  "build": {
+    "appId": "com.prompterai.app",
+    "productName": "Prompter AI",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
   }
 }
